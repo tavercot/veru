@@ -33,7 +33,7 @@ dockers_v2:
   - images:
       - ghcr.io/xandr0x/veru
     tags:
-      - "{{ .Version }}"
+      - '{{ replace .Version "+" "_" }}'
       - latest
     platforms:
       - linux/amd64

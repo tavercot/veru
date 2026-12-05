@@ -42,5 +42,6 @@ To build from a checkout with Go 1.27.3 or later, run `go install .`.
 docker run --rm -v "${PWD}:/repo:ro" ghcr.io/xandr0x/veru:latest next
 ```
 
-The image includes Git. To pin a release, use its version without the leading
-`v` as the image tag.
+The image includes Git. To pin a release, drop the leading `v` and replace
+`+` with `_` in the image tag. For example, `v1.2.3+build.7` becomes
+`1.2.3_build.7`.

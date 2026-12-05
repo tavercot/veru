@@ -4,10 +4,12 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/xandr0x/veru/internal/testgit"
 )
 
 func TestCommitsUsesTagWhenBranchHasSameName(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	git("commit", "--allow-empty", "-m", "chore: initialize")
 	git("tag", "v1.2.3")
 	git("commit", "--allow-empty", "-m", "feat: add an option")

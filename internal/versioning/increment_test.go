@@ -5,10 +5,11 @@ import (
 	"testing"
 
 	"github.com/Masterminds/semver/v3"
+	"github.com/xandr0x/veru/internal/testgit"
 )
 
 func TestManualVersionBumps(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	runTestCommit(git, "chore: initialize")
 	git("tag", "v1.10.3")
 	assertVersion(t, "Major", Major, "2.0.0")

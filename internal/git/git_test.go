@@ -3,14 +3,15 @@ package git
 import (
 	"context"
 	"errors"
-	"os"
 	"os/exec"
 	"strings"
 	"testing"
+
+	"github.com/xandr0x/veru/internal/testgit"
 )
 
 func TestRun(t *testing.T) {
-	initTestRepository(t)
+	testgit.Init(t)
 
 	t.Run("returns stdout", func(t *testing.T) {
 		got, err := run(t.Context(), "rev-parse", "--is-inside-work-tree")
@@ -49,25 +50,4 @@ func TestRunWhenGitIsMissing(t *testing.T) {
 	if got != "" || !errors.Is(err, exec.ErrNotFound) || !strings.Contains(err.Error(), "git") {
 		t.Errorf("run = %q, %v, want a wrapped Git executable lookup error", got, err)
 	}
-}
-
-func initTestRepository(t *testing.T) func(...string) {
-	t.Helper()
-	if _, err := exec.LookPath("git"); err != nil {
-		t.Skip("Git is required")
-	}
-	t.Chdir(t.TempDir())
-	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
-	t.Setenv("GIT_CONFIG_NOSYSTEM", "1")
-
-	git := func(args ...string) {
-		t.Helper()
-		if _, err := run(t.Context(), args...); err != nil {
-			t.Fatalf("git %v: %v", args, err)
-		}
-	}
-	git("init", "--quiet", "--initial-branch=main")
-	git("config", "user.name", "Veru Test")
-	git("config", "user.email", "veru@example.invalid")
-	return git
 }

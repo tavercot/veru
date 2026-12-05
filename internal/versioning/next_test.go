@@ -1,9 +1,13 @@
 package versioning
 
-import "testing"
+import (
+	"testing"
+
+	"github.com/xandr0x/veru/internal/testgit"
+)
 
 func TestNextFromGitHistory(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	runTestCommit(git, "chore: initialize")
 	assertVersion(t, "without a bump", Next, "0.0.0")
 
@@ -21,7 +25,7 @@ func TestNextFromGitHistory(t *testing.T) {
 }
 
 func TestNextPromotesPrerelease(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	runTestCommit(git, "chore: initialize")
 	git("tag", "v1.3.0-rc.1")
 	assertVersion(t, "at the RC tag", Next, "1.3.0")
@@ -46,6 +50,7 @@ func TestClassifyCommit(t *testing.T) {
 		{"breaking header", "refactor(cli)!: remove a command", majorBump},
 		{"standalone footer", "docs: update the API\n\nBREAKING CHANGE: remove an example API", majorBump},
 		{"footer after body", "fix: update the API\r\n\r\nThe public API changed.\r\n\r\nRefs #42\r\nBREAKING-CHANGE: remove a field\r\n  and its accessor\r\n", majorBump},
+		{"footer with multiple paragraphs", "fix: update the API\n\nBREAKING CHANGE: remove a field\n\nUse the new accessor instead.", majorBump},
 		{"body example", "docs: explain commit syntax\n\nFor example:\nBREAKING CHANGE: sample syntax\nThis line continues the paragraph.", noBump},
 		{"body example before footer", "fix: explain commit syntax\n\nBREAKING CHANGE: sample syntax\n\nRefs: #42", patchBump},
 		{"empty footer", "fix: correct the output\n\nBREAKING CHANGE:", patchBump},

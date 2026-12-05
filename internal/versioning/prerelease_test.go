@@ -6,10 +6,11 @@ import (
 	"testing"
 
 	"github.com/Masterminds/semver/v3"
+	"github.com/xandr0x/veru/internal/testgit"
 )
 
 func TestPrereleaseFromGitHistory(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	assertPrerelease := func(suffix, want string) {
 		t.Helper()
 		getVersion := func(ctx context.Context) (*semver.Version, error) {
@@ -35,7 +36,12 @@ func TestPrereleaseFromGitHistory(t *testing.T) {
 	assertPrerelease("", "1.3.0-rc.2")
 	assertPrerelease("rc", "1.3.0-rc.2")
 	assertPrerelease("rc.5", "1.3.0-rc.5")
-	assertPrerelease("preview", "1.3.0-preview.0")
+	assertPrerelease("trial", "1.3.0-trial.0")
+	for _, suffix := range []string{"preview", "rc.0"} {
+		if _, err := Prerelease(t.Context(), suffix); err == nil || !strings.Contains(err.Error(), "sorts below") {
+			t.Errorf("Prerelease(%q) = %v, want a precedence error", suffix, err)
+		}
+	}
 
 	runTestCommit(git, "fix: correct the output")
 	assertPrerelease("", "1.3.0-rc.2")

@@ -21,5 +21,9 @@ func Tags(ctx context.Context) ([]string, error) {
 		return nil, err
 	}
 
-	return strings.Fields(output), nil
+	output = strings.TrimRight(output, "\r\n")
+	if output == "" {
+		return nil, nil
+	}
+	return strings.Split(strings.ReplaceAll(output, "\r\n", "\n"), "\n"), nil
 }

@@ -40,6 +40,9 @@ func Prerelease(ctx context.Context, requestedSuffix string) (*semver.Version, e
 	if err != nil {
 		return nil, fmt.Errorf("invalid prerelease suffix %q: %w", suffix, err)
 	}
+	if result.LessThan(current) {
+		return nil, fmt.Errorf("prerelease %s sorts below current version %s; choose a higher suffix or target a newer base version", &result, current)
+	}
 	return &result, nil
 }
 

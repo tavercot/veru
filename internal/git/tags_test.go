@@ -4,10 +4,12 @@ import (
 	"slices"
 	"strings"
 	"testing"
+
+	"github.com/xandr0x/veru/internal/testgit"
 )
 
 func TestTagsWhenRepositoryHasNoCommits(t *testing.T) {
-	initTestRepository(t)
+	testgit.Init(t)
 	tags, err := Tags(t.Context())
 	if len(tags) != 0 || err == nil || !strings.Contains(err.Error(), "repository has no commits") {
 		t.Errorf("Tags() = %q, %v, want a no-commits error", tags, err)
@@ -15,7 +17,7 @@ func TestTagsWhenRepositoryHasNoCommits(t *testing.T) {
 }
 
 func TestTagsListsOnlyTagsReachableFromHead(t *testing.T) {
-	git := initTestRepository(t)
+	git := testgit.Init(t)
 	git("commit", "--allow-empty", "-m", "chore: initialize")
 	untagged, err := Tags(t.Context())
 	if err != nil {

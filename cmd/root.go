@@ -1,6 +1,11 @@
 package cmd
 
-import "github.com/spf13/cobra"
+import (
+	"fmt"
+
+	"github.com/Masterminds/semver/v3"
+	"github.com/spf13/cobra"
+)
 
 var tagPrefix string
 
@@ -14,6 +19,14 @@ var rootCmd = &cobra.Command{
 func Execute(version string) error {
 	rootCmd.Version = version
 	return rootCmd.Execute()
+}
+
+func printVersion(cmd *cobra.Command, version *semver.Version, err error) error {
+	if err != nil {
+		return err
+	}
+	_, err = fmt.Fprintln(cmd.OutOrStdout(), tagPrefix+version.String())
+	return err
 }
 
 func init() {
