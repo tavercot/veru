@@ -7,10 +7,10 @@ A lightweight CLI that calculates semantic versions from Git tags and convention
 Run `veru` in a Git checkout. See `veru --help` for all commands and flags.
 
 ```sh
-veru current                   # Show the current version
-veru next                      # Calculate the next stable version
+veru current                    # Show the current version
+veru next                       # Calculate the next stable version
 veru prerelease --prerelease rc # Start an RC series
-veru prerelease                # Advance an existing series
+veru prerelease                 # Advance an existing series
 ```
 
 `veru next` scans commits since the highest semantic version tag reachable from
