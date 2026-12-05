@@ -1,6 +1,6 @@
 # veru
 
-[![Release](https://img.shields.io/github/v/release/xandr0x/veru?style=for-the-badge&logo=github)](https://github.com/xandr0x/veru/releases/latest)
+[![Release](https://img.shields.io/github/v/release/xandr0x/veru?display_name=tag&style=for-the-badge&logo=github)](https://github.com/xandr0x/veru/releases/latest)
 [![CI](https://img.shields.io/github/actions/workflow/status/xandr0x/veru/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI)](https://github.com/xandr0x/veru/actions/workflows/ci.yml)
 [![Container image](https://img.shields.io/badge/Docker-GHCR-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/xandr0x/veru/pkgs/container/veru)
 [![MIT license](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge)](LICENSE)
