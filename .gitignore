@@ -1,6 +1,7 @@
 # Build artifacts
 /veru
 /bin/
+/dist/
 *.exe
 *.exe~
 *.dll

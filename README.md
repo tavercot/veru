@@ -51,3 +51,19 @@ golangci-lint run
 
 Use a [golangci-lint v2 release with Go 1.27 support](https://golangci-lint.run/docs/welcome/install/local/).
 The Git integration tests use temporary repositories.
+
+### Build release archives locally
+
+With [GoReleaser v2](https://goreleaser.com/getting-started/install/oss/)
+installed, run the following from the repository root.
+
+```sh
+goreleaser check
+goreleaser release --snapshot --clean
+```
+
+The snapshot writes binaries, archives, and SHA-256 checksums to `dist/`.
+It builds for Linux, macOS, and Windows on amd64 and arm64. Windows archives
+use ZIP, and Linux and macOS archives use `tar.gz`. The snapshot runs locally
+and requires no release tag. The `--clean` flag replaces previous output in
+`dist/`.
