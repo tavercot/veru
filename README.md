@@ -23,6 +23,9 @@ veru prerelease                # Advance an existing series
 | `feat: add JSON output` | Minor |
 | `feat!: change the output format` or a `BREAKING CHANGE:` footer | Major |
 
+Put breaking-change footers in the final block, separated from the body by a
+blank line. Keep entries together and indent any continuation lines.
+
 With `v1.3.0-rc.1` tagged and no qualifying commits, `veru next` prints
 `v1.3.0` and `veru prerelease` prints `v1.3.0-rc.2`.
 

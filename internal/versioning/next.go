@@ -11,8 +11,7 @@ import (
 
 var (
 	conventionalHeader = regexp.MustCompile(`(?i)^([a-z0-9-]+)(?:\([^()]+\))?(!)?: [^\s]`)
-	breakingFooter     = regexp.MustCompile(`(?m)^BREAKING[ -]CHANGE: [^\s]`)
-	footerStart        = regexp.MustCompile(`^(BREAKING CHANGE|[a-zA-Z0-9-]+)(: | #)[^\s]`)
+	footerEntry        = regexp.MustCompile(`^(BREAKING CHANGE|[a-zA-Z0-9-]+)(: | #)[^\s]`)
 	blankLine          = regexp.MustCompile(`\n(?:[ \t]*\n)+`)
 )
 
@@ -73,13 +72,25 @@ func classifyCommit(commit string) versionBump {
 }
 
 func hasBreakingFooter(commit string) bool {
-	separators := blankLine.FindAllStringIndex(strings.TrimRight(commit, " \t\n"), -1)
-	for i := len(separators) - 1; i >= 0; i-- {
-		// A footer value can continue across blank lines.
-		footer := commit[separators[i][1]:]
-		if footerStart.MatchString(footer) {
-			return breakingFooter.MatchString(footer)
+	paragraphs := blankLine.Split(strings.TrimRight(commit, " \t\n"), -1)
+	if len(paragraphs) < 2 {
+		return false
+	}
+
+	// A footer is the final paragraph, made up of entries and indented continuations.
+	finalParagraph := paragraphs[len(paragraphs)-1]
+	hasBreakingEntry := false
+	for i, line := range strings.Split(finalParagraph, "\n") {
+		entry := footerEntry.FindStringSubmatch(line)
+		if entry == nil {
+			if i == 0 || !strings.HasPrefix(line, " ") && !strings.HasPrefix(line, "\t") {
+				return false
+			}
+			continue
+		}
+		if entry[2] == ": " && (entry[1] == "BREAKING CHANGE" || entry[1] == "BREAKING-CHANGE") {
+			hasBreakingEntry = true
 		}
 	}
-	return false
+	return hasBreakingEntry
 }

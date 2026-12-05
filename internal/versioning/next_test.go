@@ -50,9 +50,14 @@ func TestClassifyCommit(t *testing.T) {
 		{"breaking header", "refactor(cli)!: remove a command", majorBump},
 		{"standalone footer", "docs: update the API\n\nBREAKING CHANGE: remove an example API", majorBump},
 		{"footer after body", "fix: update the API\r\n\r\nThe public API changed.\r\n\r\nRefs #42\r\nBREAKING-CHANGE: remove a field\r\n  and its accessor\r\n", majorBump},
-		{"footer with multiple paragraphs", "fix: update the API\n\nBREAKING CHANGE: remove a field\n\nUse the new accessor instead.", majorBump},
+		{"breaking entry followed by a reference in the same footer", "fix: remove the old API\n\nBREAKING CHANGE: remove a field\n  Use the new accessor instead.\nRefs: #42", majorBump},
+		{"breaking entry before the final footer block", "fix: remove the old API\n\nBREAKING CHANGE: remove a field\n  Use the new accessor instead.\n\nRefs: #42", patchBump},
 		{"body example", "docs: explain commit syntax\n\nFor example:\nBREAKING CHANGE: sample syntax\nThis line continues the paragraph.", noBump},
 		{"body example before footer", "fix: explain commit syntax\n\nBREAKING CHANGE: sample syntax\n\nRefs: #42", patchBump},
+		{"body example with explanation before footer", "docs: explain commit syntax\n\nBREAKING CHANGE: sample syntax\n\nThe line above is an example.\n\nRefs: #42", noBump},
+		{"body example with trailer-like heading", "docs: explain commit syntax\n\nExample: the following line is sample syntax\nBREAKING CHANGE: this is an example\nIt changes no public API.\n\nRefs: #42", noBump},
+		{"body example in the final paragraph", "docs: explain commit syntax\n\nExample: the following line is sample syntax\nBREAKING CHANGE: this is an example\nIt changes no public API.", noBump},
+		{"breaking token with issue separator", "docs: update the API\n\nBREAKING-CHANGE #42", noBump},
 		{"empty footer", "fix: correct the output\n\nBREAKING CHANGE:", patchBump},
 	}
 	for _, tt := range tests {

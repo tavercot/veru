@@ -11,7 +11,7 @@ func init() {
 		Use:     "prerelease",
 		Aliases: []string{"pr"},
 		Short:   "Calculate the next prerelease version",
-		Long:    "Calculate the next prerelease version from Git history. Use --prerelease to start a series or set a numbered suffix.",
+		Long:    "Calculate the next prerelease version from Git history. An explicit numbered suffix sets the counter as supplied, even if it matches the current prerelease.",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, args []string) error {
 			version, err := versioning.Prerelease(cmd.Context(), suffix)

@@ -48,3 +48,21 @@ func TestPrereleaseFromGitHistory(t *testing.T) {
 	runTestCommit(git, "feat: add another option")
 	assertPrerelease("", "1.4.0-rc.0")
 }
+
+func TestPrereleaseAdvancesCounterBeyondUint64(t *testing.T) {
+	git := testgit.Init(t)
+	runTestCommit(git, "chore: initialize")
+	git("tag", "v4.0.0-rc.99999999999999999999")
+
+	next, err := Prerelease(t.Context(), "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	const want = "4.0.0-rc.100000000000000000000"
+	if next.String() != want {
+		t.Fatalf("Prerelease = %s, want %s", next, want)
+	}
+
+	git("tag", "v"+want)
+	assertVersion(t, "with both large RC tags", Current, want)
+}

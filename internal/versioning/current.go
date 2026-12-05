@@ -33,7 +33,7 @@ func latestVersion(tags []string) (*semver.Version, string) {
 			continue
 		}
 
-		if latest == nil || version.GreaterThan(latest) {
+		if latest == nil || compareVersions(version, latest) > 0 {
 			latest = version
 			latestTag = tag
 		}
