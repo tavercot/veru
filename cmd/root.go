@@ -30,5 +30,6 @@ func printVersion(cmd *cobra.Command, version *semver.Version, err error) error 
 }
 
 func init() {
+	rootCmd.SetVersionTemplate("{{.Version}}\n")
 	rootCmd.PersistentFlags().StringVar(&tagPrefix, "tag-prefix", "v", "Prefix for semantic version output")
 }
