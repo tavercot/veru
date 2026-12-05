@@ -1,5 +1,10 @@
 # veru
 
+[![Release](https://img.shields.io/github/v/release/xandr0x/veru?style=for-the-badge&logo=github)](https://github.com/xandr0x/veru/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/xandr0x/veru/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI)](https://github.com/xandr0x/veru/actions/workflows/ci.yml)
+[![Container image](https://img.shields.io/badge/Docker-GHCR-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/xandr0x/veru/pkgs/container/veru)
+[![MIT license](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge)](LICENSE)
+
 A lightweight CLI that calculates semantic versions from Git tags and conventional commits.
 
 ## Usage
@@ -48,3 +53,17 @@ docker run --rm -v "${PWD}:/repo:ro" ghcr.io/xandr0x/veru:latest next
 The image includes Git. To pin a release, drop the leading `v` and replace
 `+` with `_` in the image tag. For example, `v1.2.3+build.7` becomes
 `1.2.3_build.7`.
+
+## Release
+
+From the commit you want to release, create and push a version tag such as
+`v0.1.0`.
+
+```sh
+git tag -a v0.1.0 -m "Release v0.1.0"
+git push origin v0.1.0
+```
+
+The [release workflow](.github/workflows/release.yml) runs the tests, publishes
+the archives and checksums to GitHub Releases, and pushes the versioned and
+`latest` Docker tags to GHCR.
