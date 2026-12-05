@@ -20,6 +20,20 @@ func TestNextFromGitHistory(t *testing.T) {
 	assertVersion(t, "with breaking change and feature", Next, "2.0.0")
 }
 
+func TestNextPromotesPrerelease(t *testing.T) {
+	git := initTestRepository(t)
+	runTestCommit(git, "chore: initialize")
+	git("tag", "v1.3.0-rc.1")
+	assertVersion(t, "at the RC tag", Next, "1.3.0")
+
+	runTestCommit(git, "docs: update the changelog")
+	assertVersion(t, "with no qualifying commits after the RC", Next, "1.3.0")
+	assertVersion(t, "current still reports the RC", Current, "1.3.0-rc.1")
+
+	runTestCommit(git, "feat: add an option")
+	assertVersion(t, "with a feature after the RC", Next, "1.4.0")
+}
+
 func TestClassifyCommit(t *testing.T) {
 	tests := []struct {
 		name    string

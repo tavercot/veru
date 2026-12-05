@@ -23,7 +23,19 @@ func Next(ctx context.Context) (*semver.Version, error) {
 	if err != nil {
 		return nil, err
 	}
+	next, err := nextFromTag(ctx, version, tag)
+	if err != nil || next.Prerelease() == "" {
+		return next, err
+	}
 
+	stable, err := next.SetPrerelease("")
+	if err != nil {
+		return nil, err
+	}
+	return &stable, nil
+}
+
+func nextFromTag(ctx context.Context, version *semver.Version, tag string) (*semver.Version, error) {
 	commits, err := git.Commits(ctx, tag)
 	if err != nil {
 		return nil, err
