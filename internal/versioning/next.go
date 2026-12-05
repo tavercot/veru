@@ -10,10 +10,12 @@ import (
 )
 
 var (
-	breakingHeader = regexp.MustCompile(`^[a-zA-Z0-9-]+(\([^()]+\))?!:`)
-	breakingFooter = regexp.MustCompile(`(?m)^BREAKING[ -]CHANGE:`)
-	featureHeader  = regexp.MustCompile(`^feat(\([^()]+\))?:`)
-	fixHeader      = regexp.MustCompile(`^fix(\([^()]+\))?:`)
+	breakingHeader = regexp.MustCompile(`^[a-zA-Z0-9-]+(\([^()]+\))?!: [^\s]`)
+	breakingFooter = regexp.MustCompile(`(?m)^BREAKING[ -]CHANGE: [^\s]`)
+	footerStart    = regexp.MustCompile(`^(BREAKING CHANGE|[a-zA-Z0-9-]+)(: | #)[^\s]`)
+	blankLine      = regexp.MustCompile(`\n(?:[ \t]*\n)+`)
+	featureHeader  = regexp.MustCompile(`(?i)^feat(\([^()]+\))?: [^\s]`)
+	fixHeader      = regexp.MustCompile(`(?i)^fix(\([^()]+\))?: [^\s]`)
 )
 
 func Next(ctx context.Context) (*semver.Version, error) {
@@ -27,30 +29,36 @@ func Next(ctx context.Context) (*semver.Version, error) {
 		return nil, err
 	}
 
-	var minor, patch bool
-
+	bump := noBump
 	for _, commit := range commits {
-		header, _, _ := strings.Cut(commit, "\n")
-
-		switch {
-		case breakingHeader.MatchString(header), breakingFooter.MatchString(commit):
-			next := version.IncMajor()
-			return &next, nil
-		case featureHeader.MatchString(header):
-			minor = true
-		case fixHeader.MatchString(header):
-			patch = true
+		bump = max(bump, classifyCommit(commit))
+		if bump == majorBump {
+			break
 		}
 	}
+	return bumpVersion(version, bump)
+}
 
+func classifyCommit(commit string) versionBump {
+	commit = strings.ReplaceAll(commit, "\r\n", "\n")
+	header, _, _ := strings.Cut(commit, "\n")
 	switch {
-	case minor:
-		next := version.IncMinor()
-		return &next, nil
-	case patch:
-		next := version.IncPatch()
-		return &next, nil
+	case breakingHeader.MatchString(header), hasBreakingFooter(commit):
+		return majorBump
+	case featureHeader.MatchString(header):
+		return minorBump
+	case fixHeader.MatchString(header):
+		return patchBump
 	default:
-		return version, nil
+		return noBump
 	}
+}
+
+func hasBreakingFooter(commit string) bool {
+	paragraphs := blankLine.Split(strings.TrimRight(commit, " \t\n"), -1)
+	if len(paragraphs) < 2 {
+		return false
+	}
+	last := paragraphs[len(paragraphs)-1]
+	return footerStart.MatchString(last) && breakingFooter.MatchString(last)
 }

@@ -1,0 +1,46 @@
+package versioning
+
+import "testing"
+
+func TestNextFromGitHistory(t *testing.T) {
+	git := initTestRepository(t)
+	runTestCommit(git, "chore: initialize")
+	assertVersion(t, "without a bump", Next, "0.0.0")
+
+	runTestCommit(git, "feat: add the first option")
+	assertVersion(t, "without a tag", Next, "0.1.0")
+	git("tag", "v1.10.3")
+	assertVersion(t, "at the selected tag", Next, "1.10.3")
+
+	runTestCommit(git, "Feat(cli): add an option")
+	runTestCommit(git, "fix: correct the output")
+	assertVersion(t, "with feature and fix", Next, "1.11.0")
+	runTestCommit(git, "refactor(cli)!: remove an option")
+	runTestCommit(git, "feat: add a replacement")
+	assertVersion(t, "with breaking change and feature", Next, "2.0.0")
+}
+
+func TestClassifyCommit(t *testing.T) {
+	tests := []struct {
+		name    string
+		message string
+		want    versionBump
+	}{
+		{"mixed-case feature", "Feat(cli): add a command", minorBump},
+		{"uppercase fix", "FIX: correct the output", patchBump},
+		{"anchored type", "docs: describe feat: and fix: prefixes", noBump},
+		{"breaking header", "refactor(cli)!: remove a command", majorBump},
+		{"standalone footer", "docs: update the API\n\nBREAKING CHANGE: remove an example API", majorBump},
+		{"footer after body", "fix: update the API\r\n\r\nThe public API changed.\r\n\r\nRefs #42\r\nBREAKING-CHANGE: remove a field\r\n  and its accessor\r\n", majorBump},
+		{"body example", "docs: explain commit syntax\n\nFor example:\nBREAKING CHANGE: sample syntax\nThis line continues the paragraph.", noBump},
+		{"body example before footer", "fix: explain commit syntax\n\nBREAKING CHANGE: sample syntax\n\nRefs: #42", patchBump},
+		{"empty footer", "fix: correct the output\n\nBREAKING CHANGE:", patchBump},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			if got := classifyCommit(tt.message); got != tt.want {
+				t.Errorf("classifyCommit(%q) = %v, want %v", tt.message, got, tt.want)
+			}
+		})
+	}
+}

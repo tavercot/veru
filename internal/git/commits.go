@@ -9,7 +9,7 @@ func Commits(ctx context.Context, tag string) ([]string, error) {
 	revision := "HEAD"
 
 	if tag != "" {
-		revision = tag + "..HEAD"
+		revision = "refs/tags/" + tag + "..HEAD"
 	}
 
 	output, err := run(ctx, "log", "--format=%B", "-z", revision, "--")

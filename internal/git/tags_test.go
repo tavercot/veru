@@ -1,0 +1,35 @@
+package git
+
+import (
+	"slices"
+	"testing"
+)
+
+func TestTagsListsOnlyTagsReachableFromHead(t *testing.T) {
+	git := initTestRepository(t)
+	git("commit", "--allow-empty", "-m", "chore: initialize")
+	untagged, err := Tags(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(untagged) != 0 {
+		t.Errorf("Tags() before tagging = %q, want no tags", untagged)
+	}
+
+	git("tag", "v1.0.0")
+	git("tag", "-a", "v1.0.1", "-m", "version 1.0.1")
+	git("checkout", "-b", "unmerged")
+	git("commit", "--allow-empty", "-m", "feat: add an option")
+	git("tag", "v2.0.0")
+	git("checkout", "main")
+
+	got, err := Tags(t.Context())
+	if err != nil {
+		t.Fatal(err)
+	}
+	slices.Sort(got)
+	want := []string{"v1.0.0", "v1.0.1"}
+	if !slices.Equal(got, want) {
+		t.Errorf("Tags() on main = %q, want %q", got, want)
+	}
+}
