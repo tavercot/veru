@@ -11,7 +11,8 @@ var rootCmd = &cobra.Command{
 	SilenceUsage: true,
 }
 
-func Execute() error {
+func Execute(version string) error {
+	rootCmd.Version = version
 	return rootCmd.Execute()
 }
 

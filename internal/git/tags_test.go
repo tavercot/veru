@@ -2,8 +2,17 @@ package git
 
 import (
 	"slices"
+	"strings"
 	"testing"
 )
+
+func TestTagsWhenRepositoryHasNoCommits(t *testing.T) {
+	initTestRepository(t)
+	tags, err := Tags(t.Context())
+	if len(tags) != 0 || err == nil || !strings.Contains(err.Error(), "repository has no commits") {
+		t.Errorf("Tags() = %q, %v, want a no-commits error", tags, err)
+	}
+}
 
 func TestTagsListsOnlyTagsReachableFromHead(t *testing.T) {
 	git := initTestRepository(t)
