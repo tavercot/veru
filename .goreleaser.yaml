@@ -31,7 +31,7 @@ checksum:
 
 dockers_v2:
   - images:
-      - ghcr.io/xandr0x/veru
+      - ghcr.io/tavercot/veru
     tags:
       - '{{ replace .Version "+" "_" }}'
       - latest
@@ -39,6 +39,6 @@ dockers_v2:
       - linux/amd64
       - linux/arm64
     labels:
-      org.opencontainers.image.source: https://github.com/xandr0x/veru
+      org.opencontainers.image.source: https://github.com/tavercot/veru
       org.opencontainers.image.revision: "{{ .FullCommit }}"
       org.opencontainers.image.version: "{{ .Version }}"

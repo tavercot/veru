@@ -1,4 +1,4 @@
-module github.com/xandr0x/veru
+module github.com/tavercot/veru
 
 go 1.27.3
 

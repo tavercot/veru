@@ -6,7 +6,7 @@ import (
 	"testing"
 
 	"github.com/Masterminds/semver/v3"
-	"github.com/xandr0x/veru/internal/testgit"
+	"github.com/tavercot/veru/internal/testgit"
 )
 
 func TestPrereleaseFromGitHistory(t *testing.T) {

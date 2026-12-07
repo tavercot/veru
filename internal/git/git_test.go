@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/xandr0x/veru/internal/testgit"
+	"github.com/tavercot/veru/internal/testgit"
 )
 
 func TestRun(t *testing.T) {

@@ -2,7 +2,7 @@ package cmd
 
 import (
 	"github.com/spf13/cobra"
-	"github.com/xandr0x/veru/internal/versioning"
+	"github.com/tavercot/veru/internal/versioning"
 )
 
 var currentCmd = &cobra.Command{

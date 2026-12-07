@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/Masterminds/semver/v3"
-	"github.com/xandr0x/veru/internal/git"
+	"github.com/tavercot/veru/internal/git"
 )
 
 var (

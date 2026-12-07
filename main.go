@@ -3,7 +3,7 @@ package main
 import (
 	"os"
 
-	"github.com/xandr0x/veru/cmd"
+	"github.com/tavercot/veru/cmd"
 )
 
 var version = "dev"

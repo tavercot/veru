@@ -1,8 +1,8 @@
 # veru
 
-[![Release](https://img.shields.io/github/v/release/xandr0x/veru?display_name=tag&style=for-the-badge&logo=github)](https://github.com/xandr0x/veru/releases/latest)
-[![CI](https://img.shields.io/github/actions/workflow/status/xandr0x/veru/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI)](https://github.com/xandr0x/veru/actions/workflows/ci.yml)
-[![Container image](https://img.shields.io/badge/Docker-GHCR-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/xandr0x/veru/pkgs/container/veru)
+[![Release](https://img.shields.io/github/v/release/tavercot/veru?display_name=tag&style=for-the-badge&logo=github)](https://github.com/tavercot/veru/releases/latest)
+[![CI](https://img.shields.io/github/actions/workflow/status/tavercot/veru/ci.yml?branch=main&style=for-the-badge&logo=githubactions&label=CI)](https://github.com/tavercot/veru/actions/workflows/ci.yml)
+[![Container image](https://img.shields.io/badge/Docker-GHCR-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://github.com/tavercot/veru/pkgs/container/veru)
 [![MIT license](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge)](LICENSE)
 
 A lightweight CLI that calculates semantic versions from Git tags and conventional commits.
@@ -39,7 +39,7 @@ In GitHub Actions, set `fetch-depth: 0` when checking out the repository so
 
 ## Install
 
-Download a binary from [GitHub Releases](https://github.com/xandr0x/veru/releases).
+Download a binary from [GitHub Releases](https://github.com/tavercot/veru/releases).
 Native binaries require Git on your PATH.
 
 To build from a checkout with Go 1.27.3 or later, run `go install .`.
@@ -47,7 +47,7 @@ To build from a checkout with Go 1.27.3 or later, run `go install .`.
 ### Docker
 
 ```sh
-docker run --rm -v "${PWD}:/repo:ro" ghcr.io/xandr0x/veru:latest next
+docker run --rm -v "${PWD}:/repo:ro" ghcr.io/tavercot/veru:latest next
 ```
 
 The image includes Git. To pin a release, drop the leading `v` and replace
